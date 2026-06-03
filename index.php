@@ -1,22 +1,22 @@
-<?php 
+<?php
 // 1. PANGGIL KONEKSI DATABASE
 include 'koneksi.php'; 
 
-// 2. AMBIL NOMOR PENDAFTARAN OTOMATIS BERLANJUT (1, 2, 3, dst.)
-// Mengambil angka nomor pendaftaran paling besar yang ada di database
-$query_kode = mysqli_query($koneksi, "SELECT MAX(CAST(no_pendaftaran AS UNSIGNED)) as max_no FROM pendaftar");
+// 2. AMBIL NOMOR PENDAFTARAN OTOMATIS (VERSI PERBAIKAN BERURUTAN)
+// Mengambil nomor pendaftaran paling terakhir / terbesar
+$query_kode = mysqli_query($koneksi, "SELECT MAX(no_pendaftaran) as max_kode FROM pendaftar");
 $data_kode = mysqli_fetch_assoc($query_kode);
-$no_terakhir = $data_kode['max_no']; 
+$kode_terakhir = $data_kode['max_kode']; 
 
-// Jika belum ada yang daftar (database kosong), set ke 0. Jika sudah ada, ambil angka terakhirnya.
-$no_urut = ($no_terakhir == null) ? 0 : (int)$no_terakhir;
+// Mengambil 3 angka terakhir dari kode (contoh: dari 'PPDB-001' diambil '001')
+// Jika database masih kosong, variabel $no_urut akan otomatis bernilai 0
+$no_urut = (int) substr($kode_terakhir, 5, 3); 
 
-// Orang baru yang mendaftar akan otomatis mendapatkan nomor kelanjutannya (+1)
+// Angka urutan terakhir ditambah 1 untuk pendaftar baru
 $no_urut++; 
 
-// Simpan angka baru ke variabel nomor pendaftaran
-$no_pendaftaran = $no_urut;
-
+// Susun kembali formatnya menjadi PPDB-001, PPDB-002, PPDB-003, dst.
+$no_pendaftaran = "PPDB-" . sprintf("%03s", $no_urut);
 
 // 3. PROSES SIMPAN DATA SAAT TOMBOL DIKLIK
 if (isset($_POST['daftar'])) {
@@ -30,19 +30,20 @@ if (isset($_POST['daftar'])) {
     $simpan = mysqli_query($koneksi, "INSERT INTO pendaftar (no_pendaftaran, nama_lengkap, jenis_kelamin, asal_sekolah, jurusan_pilihan, no_telepon) VALUES ('$no_pendaftar', '$nama', '$jk', '$sekolah', '$jurusan', '$telp')");
     if ($simpan) {
         echo "<script>alert('Pendaftaran Berhasil! Nomor Anda: $no_pendaftar'); window.location='index.php';</script>";
-        exit;
     }
 }
 
 // 4. ATUR HALAMAN AKTIF (?page=)
 $page = isset($_GET['page']) ? $_GET['page'] : 'home';
 ?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PPDB SMK Riyadhul Ulum</title>
+    
     <style>
         /* Pengaturan Dasar Halaman */
         * {
