@@ -5,7 +5,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
-    // Username dan password untuk masuk
     $admin_user = "admin";
     $admin_pass = "admin123";
 
@@ -13,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['status'] = "login";
         $_SESSION['username'] = $username;
         
+        // PENTING: Sesuaikan nama folder admin Anda di sini (misal: data-pendaftar)
         header("location: data-pendaftar/indexpendaftar.php");
         exit; 
     } else {
@@ -48,12 +48,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             margin-bottom: 20px; 
             color: #333; 
         }
-        label {
-            font-size: 14px;
-            color: #555;
-            font-weight: bold;
+        label { 
+            font-size: 14px; 
+            color: #555; 
+            font-weight: bold; 
         }
-        input[type="text"], input[type="password"] { 
+        input[type="text"], 
+        input[type="password"] { 
             width: 100%; 
             padding: 10px; 
             margin: 8px 0 20px 0; 
@@ -79,35 +80,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-size: 14px; 
             text-align: center; 
             margin-bottom: 15px; 
-            padding: 8px;
-            background-color: #fde8e8;
-            border-radius: 4px;
-            border: 1px solid #f8b4b4;
+            padding: 8px; 
+            background-color: #fde8e8; 
+            border-radius: 4px; 
+            border: 1px solid #f8b4b4; 
         }
     </style>
 </head>
 <body>
-
 <div class="login-container">
     <h2>Login Admin</h2>
-    
-    <?php 
-    // Menampilkan pesan error jika username/password salah
-    if(!empty($pesan_error)){
-        echo "<div class='error'>$pesan_error</div>";
-    }
-    ?>
-
+    <?php if(!empty($pesan_error)){ echo "<div class='error'>$pesan_error</div>"; } ?>
     <form action="" method="POST">
         <label>Username</label>
         <input type="text" name="username" placeholder="Masukkan Username" required>
-        
         <label>Password</label>
         <input type="password" name="password" placeholder="Masukkan Password" required>
-        
         <button type="submit">Login</button>
     </form>
 </div>
-
 </body>
 </html>

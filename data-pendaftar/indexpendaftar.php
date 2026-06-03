@@ -1,35 +1,27 @@
 <?php 
 session_start();
-
-// Proteksi halaman
 if (!isset($_SESSION['status']) || $_SESSION['status'] != "login") {
-    header("location: login.php");
+    header("location: ../login.php");
     exit;
 }
-
 include "../koneksi.php";
 
-// 1. Menghitung Total Semua Pendaftar
 $hitung_total = mysqli_query($koneksi, "SELECT COUNT(*) as total FROM pendaftar");
 $row_total = mysqli_fetch_assoc($hitung_total);
 $total_pendaftar = $row_total['total'];
 
-// 2. Menghitung Total Pendaftar Jurusan TBSM
 $hitung_tbsm = mysqli_query($koneksi, "SELECT COUNT(*) as total_tbsm FROM pendaftar WHERE jurusan_pilihan = 'TBSM'");
 $row_tbsm = mysqli_fetch_assoc($hitung_tbsm);
 $total_tbsm = $row_tbsm['total_tbsm'];
 
-// 3. Menghitung Total Pendaftar Jurusan TB (Tata Busana)
 $hitung_tb = mysqli_query($koneksi, "SELECT COUNT(*) as total_tb FROM pendaftar WHERE jurusan_pilihan = 'TB' OR jurusan_pilihan = 'Tata Busana'");
 $row_tb = mysqli_fetch_assoc($hitung_tb);
 $total_tb = $row_tb['total_tb'];
 
-// 4. Menghitung Total Pendaftar Jurusan RPL
 $hitung_rpl = mysqli_query($koneksi, "SELECT COUNT(*) as total_rpl FROM pendaftar WHERE jurusan_pilihan = 'RPL'");
 $row_rpl = mysqli_fetch_assoc($hitung_rpl);
 $total_rpl = $row_rpl['total_rpl'];
 ?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -37,7 +29,6 @@ $total_rpl = $row_rpl['total_rpl'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu Utama | Panel Panitia</title>
     <style>
-        /* ================= DEFAULTS & UTILITIES ================= */
         * { 
             box-sizing: border-box; 
             margin: 0; 
@@ -56,8 +47,8 @@ $total_rpl = $row_rpl['total_rpl'];
             display: flex; 
             flex-direction: column; 
             height: 100%; 
-            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            flex-shrink: 0;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            flex-shrink: 0; 
         }
         .wadah-nama-sekolah { 
             display: flex; 
@@ -71,7 +62,7 @@ $total_rpl = $row_rpl['total_rpl'];
             font-size: 18px; 
             font-weight: 700; 
             overflow: hidden; 
-            white-space: nowrap;
+            white-space: nowrap; 
         }
         .tombol-menu-laptop { 
             background: #334155; 
@@ -84,13 +75,11 @@ $total_rpl = $row_rpl['total_rpl'];
             display: flex; 
             align-items: center; 
             justify-content: center; 
-            font-size: 16px;  
+            font-size: 16px; 
         }
         .tombol-menu-laptop:hover { 
             background: #475569; 
         }
-
-        /* Daftar Link Navigasi */
         .daftar-navigasi { 
             list-style: none; 
             padding: 20px 0; 
@@ -105,7 +94,7 @@ $total_rpl = $row_rpl['total_rpl'];
             font-size: 15px; 
             font-weight: 500; 
             transition: all 0.2s; 
-            white-space: nowrap;
+            white-space: nowrap; 
         }
         .daftar-navigasi li a .ikon-menu { 
             margin-right: 15px; 
@@ -136,10 +125,8 @@ $total_rpl = $row_rpl['total_rpl'];
             color: #64748b; 
             border-top: 1px solid #334155; 
             overflow: hidden; 
-            white-space: nowrap;
+            white-space: nowrap; 
         }
-
-        /* Mode Kecil (Sidebar Ikon) */
         .menu-samping.mode-kecil { 
             width: 70px; 
         }
@@ -164,8 +151,6 @@ $total_rpl = $row_rpl['total_rpl'];
             content: "© '26"; 
             font-size: 11px; 
         }
-
-        /* ================= BAR NAVIGASI ATAS (KHUSUS HP) ================= */
         .bar-atas-hp { 
             display: none; 
             background-color: #1e293b; 
@@ -195,8 +180,6 @@ $total_rpl = $row_rpl['total_rpl'];
             justify-content: center; 
             transition: background 0.2s; 
         }
-
-        /* Menu Dropdown HP */
         .menu-lipat-hp { 
             display: none; 
             background-color: #0f172a; 
@@ -224,8 +207,6 @@ $total_rpl = $row_rpl['total_rpl'];
         .menu-lipat-hp.buka-menu { 
             display: block; 
         }
-
-        /* ================= AREA KONTEN UTAMA & DASHBOARD GRID ================= */
         .konten-utama { 
             flex: 1; 
             padding: 40px; 
@@ -253,11 +234,8 @@ $total_rpl = $row_rpl['total_rpl'];
             font-size: 14px; 
             font-weight: 600; 
         }
-
-        /* Layout Grid Utama Dashboard (Desktop) */
         .susunan-kotak-info { 
             display: grid; 
-            /* Diubah menjadi responsive auto-fit agar sisa 4 kotak terbagi rata secara estetik */
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
             gap: 24px; 
             margin-bottom: 30px; 
@@ -278,7 +256,6 @@ $total_rpl = $row_rpl['total_rpl'];
             transform: translateY(-2px); 
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05); 
         }
-        
         .judul-kotak { 
             font-size: 12px; 
             color: #7285a0; 
@@ -289,7 +266,7 @@ $total_rpl = $row_rpl['total_rpl'];
             align-items: center; 
             gap: 8px; 
             letter-spacing: 0.5px; 
-            white-space: nowrap;
+            white-space: nowrap; 
         }
         .angka-statistik { 
             font-size: 32px; 
@@ -301,10 +278,8 @@ $total_rpl = $row_rpl['total_rpl'];
             font-size: 14px; 
             font-weight: 500; 
             color: #94a3b8; 
-            margin-left: 5px;
+            margin-left: 5px; 
         }
-
-        /* ================= ATURAN PERUBAHAN LAYAR (RESPONSIVE HP) ================= */
         @media (max-width: 768px) {
             body { 
                 flex-direction: column; 
@@ -331,40 +306,31 @@ $total_rpl = $row_rpl['total_rpl'];
             .judul-halaman { 
                 font-size: 20px; 
             }
-            
             .susunan-kotak-info { 
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, 1fr); 
                 gap: 14px; 
-                overflow-x: visible; 
-                padding-bottom: 0;
             }
-            
-            .kotak-info {
-                width: 100%;
-                min-height: 110px;
-                padding: 16px;
+            .kotak-info { 
+                width: 100%; 
+                min-height: 110px; 
+                padding: 16px; 
             }
-            
-            .angka-statistik {
-                font-size: 26px;
+            .angka-statistik { 
+                font-size: 26px; 
             }
         }
     </style>
 </head>
 <body>
-
     <div class="bar-atas-hp">
         <div class="nama-brand-hp">SMK Riyadhul Ulum</div>
         <button class="tombol-menu-hp" id="tombolMenuHp">⋮</button>
     </div>
-
     <ul class="menu-lipat-hp" id="menuLipatHp">
-        <li class="halaman-aktif-hp"><a href="index.php"><span style="margin-right: 12px;">🏠</span> Menu Utama</a></li>
+        <li class="halaman-aktif-hp"><a href="indexpendaftar.php"><span style="margin-right: 12px;">🏠</span> Menu Utama</a></li>
         <li><a href="data_pendaftaran.php"><span style="margin-right: 12px;">📊</span> Data Pendaftaran</a></li>
-        <li class="tombol-keluar-hp"><a href="logout.php"><span style="margin-right: 12px;">🚪</span> Keluar / Logout</a></li>
+        <li class="tombol-keluar-hp"><a href="../logout.php"><span style="margin-right: 12px;">🚪</span> Keluar / Logout</a></li>
     </ul>
-
     <div class="menu-samping" id="menuSampingLaptop">
         <div class="wadah-nama-sekolah">
             <div class="teks-sekolah">SMK Riyadhul Ulum</div>
@@ -377,42 +343,34 @@ $total_rpl = $row_rpl['total_rpl'];
         </ul>
         <div class="kaki-menu-samping">&copy; 2026 SPMB System</div>
     </div>
-
     <div class="konten-utama">
         <div class="baris-judul-halaman">
             <h2 class="judul-halaman">DASHBOARD ADMIN</h2>
             <div class="label-pengguna">👤 Admin: <?= htmlspecialchars($_SESSION['username']); ?></div>
         </div>
-
         <div class="susunan-kotak-info">
             <div class="kotak-info">
                 <div class="judul-kotak">📊 TOTAL PENDAFTAR</div>
                 <div class="angka-statistik"><?= $total_pendaftar; ?><span>Siswa</span></div>
             </div>
-
             <div class="kotak-info">
                 <div class="judul-kotak">🏍️ JURUSAN TBSM</div>
                 <div class="angka-statistik"><?= $total_tbsm; ?><span>Siswa</span></div>
             </div>
-
             <div class="kotak-info">
                 <div class="judul-kotak">👗 JURUSAN TB</div>
                 <div class="angka-statistik"><?= $total_tb; ?><span>Siswa</span></div>
             </div>
-
             <div class="kotak-info">
                 <div class="judul-kotak">💻 JURUSAN RPL</div>
                 <div class="angka-statistik"><?= $total_rpl; ?><span>Siswa</span></div>
             </div>
         </div>
     </div>
-
     <script>
         const tombolMenuLaptop = document.getElementById('tombolMenuLaptop');
         const menuSampingLaptop = document.getElementById('menuSampingLaptop');
-        tombolMenuLaptop.addEventListener('click', () => {
-            menuSampingLaptop.classList.toggle('mode-kecil');
-        });
+        tombolMenuLaptop.addEventListener('click', () => { menuSampingLaptop.classList.toggle('mode-kecil'); });
         const tombolMenuHp = document.getElementById('tombolMenuHp');
         const menuLipatHp = document.getElementById('menuLipatHp');
         tombolMenuHp.addEventListener('click', () => {
