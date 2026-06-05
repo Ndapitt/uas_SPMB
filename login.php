@@ -25,79 +25,192 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin</title>
+    <title>Login Panitia | SMK Riyadhul Ulum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        /* Pengaturan Dasar - Meniru index.php */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
         body { 
-            font-family: Arial, sans-serif; 
-            background-color: #f4f4f4; 
+            /* Menggunakan background gradasi soft yang sama dengan area formulir */
+            background: linear-gradient(180deg, #eef2f7 0%, #f4f6f9 100%); 
             display: flex; 
             justify-content: center; 
             align-items: center; 
             height: 100vh; 
             margin: 0; 
+            padding: 20px;
         }
+
+        /* KOTAK LOGIN YANG SERASI */
         .login-container { 
             background: #fff; 
-            padding: 25px; 
-            border-radius: 8px; 
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.1); 
-            width: 300px; 
+            padding: 40px; 
+            border-radius: 12px; 
+            /* Shadow lembut dan border atas biru tebal seperti form pendaftaran */
+            box-shadow: 0 10px 25px rgba(26, 115, 232, 0.08); 
+            max-width: 400px; 
+            width: 100%; 
+            border-top: 6px solid #1a73e8;
+            position: relative;
         }
+
+        /* WADAH LOGO SEPERTI FORMULIR */
+        .wadah-logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .logo-teks {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 70px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.2);
+            letter-spacing: 0.5px;
+        }
+        /* Aktifkan jika memakai file gambar (misal: logo.png) */
+        .logo-gambar {
+            max-width: 80px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
         h2 { 
             text-align: center; 
-            margin-bottom: 20px; 
-            color: #333; 
+            margin-bottom: 5px; 
+            color: #1a73e8; 
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .sub-judul {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* ELEMEN INPUT & LABEL */
+        .baris-input {
+            margin-bottom: 20px;
         }
         label { 
-            font-size: 14px; 
-            color: #555; 
-            font-weight: bold; 
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
         }
         input[type="text"], 
         input[type="password"] { 
             width: 100%; 
-            padding: 10px; 
-            margin: 8px 0 20px 0; 
-            border: 1px solid #ccc; 
-            border-radius: 4px; 
+            padding: 12px 14px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 6px; 
+            font-size: 14px; 
+            color: #333;
+            background-color: #fff;
             box-sizing: border-box; 
+            transition: all 0.2s ease-in-out;
         }
+        /* Efek fokus border menyala biru */
+        input[type="text"]:focus, 
+        input[type="password"]:focus { 
+            outline: none;
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+        }
+
+        /* TOMBOL LOGIN GRADASI JURUSAN/BANNER */
         button { 
-            width: 100%; 
-            padding: 10px; 
-            background-color: #007bff; 
-            border: none; 
+            background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
             color: white; 
-            border-radius: 4px; 
-            cursor: pointer; 
+            border: none; 
+            padding: 14px; 
+            width: 100%; 
             font-size: 16px; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
+            transition: all 0.2s ease;
+            margin-top: 10px;
         }
         button:hover { 
-            background-color: #0056b3; 
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(52, 168, 83, 0.25);
         }
+
+        /* NOTIFIKASI ERROR GAYA BARU */
         .error { 
-            color: red; 
+            color: #c53030; 
             font-size: 14px; 
             text-align: center; 
-            margin-bottom: 15px; 
-            padding: 8px; 
-            background-color: #fde8e8; 
-            border-radius: 4px; 
-            border: 1px solid #f8b4b4; 
+            margin-bottom: 20px; 
+            padding: 10px; 
+            background-color: #fff5f5; 
+            border-radius: 6px; 
+            border: 1px solid #feb2b2; 
+            font-weight: 600;
+        }
+
+        /* TOMBOL KEMBALI KE BERANDA */
+        .tombol-kembali {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .tombol-kembali:hover {
+            color: #1a73e8;
         }
     </style>
 </head>
 <body>
+
 <div class="login-container">
-    <h2>Login Admin</h2>
-    <?php if(!empty($pesan_error)){ echo "<div class='error'>$pesan_error</div>"; } ?>
+    
+    <div class="wadah-logo">
+        <div class="logo-teks">SMK</div>
+        
+        </div>
+
+    <h2>Login Panitia</h2>
+    <p class="sub-judul">Khusus admin SPMB SMK Riyadhul Ulum</p>
+    
+    <?php if(!empty($pesan_error)){ echo "<div class='error'>⚠️ $pesan_error</div>"; } ?>
+    
     <form action="" method="POST">
-        <label>Username</label>
-        <input type="text" name="username" placeholder="Masukkan Username" required>
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Masukkan Password" required>
-        <button type="submit">Login</button>
+        <div class="baris-input">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Masukkan username" required>
+        </div>
+        
+        <div class="baris-input">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Masukkan password" required>
+        </div>
+        
+        <button type="submit">Masuk ke Sistem Keamanan</button>
+        
+        <a href="index.php" class="tombol-kembali">← Kembali ke Beranda SPMB</a>
     </form>
 </div>
+
 </body>
 </html>
